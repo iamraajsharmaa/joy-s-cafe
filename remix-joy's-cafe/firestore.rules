@@ -1,0 +1,170 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    match /test/connection {
+      allow get: if true;
+    }
+
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.token.email_verified == true && (
+        request.auth.uid == uid || request.auth.token.email == 'rajsharma76114@gmail.com'
+      );
+      allow list, create, update, delete: if request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.email == 'rajsharma76114@gmail.com';
+    }
+
+    match /cafe_settings/public {
+      allow get: if true;
+      allow create, update: if request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.email == 'rajsharma76114@gmail.com'
+        && request.resource.data.cafeName is string && request.resource.data.cafeName.size() <= 80
+        && request.resource.data.googleMapsUrl is string && request.resource.data.googleMapsUrl.size() <= 300
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    match /cafe_settings/private {
+      allow get, create, update: if request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.email == 'rajsharma76114@gmail.com';
+    }
+
+    match /wifi_settings/public {
+      allow get: if true;
+      allow create, update: if request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.email == 'rajsharma76114@gmail.com'
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    match /instagram_card_settings/public {
+      allow get: if true;
+      allow create, update: if request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.email == 'rajsharma76114@gmail.com'
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    match /food_categories/{categoryId} {
+      allow get: if true;
+      allow list: if resource.data.isActive == true || (
+        request.auth != null && request.auth.token.email_verified == true && request.auth.token.email == 'rajsharma76114@gmail.com'
+      );
+      allow create, update, delete: if request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.email == 'rajsharma76114@gmail.com';
+    }
+
+    match /food_items/{itemId} {
+      allow get: if true;
+      allow list: if resource.data.isAvailable == true || (
+        request.auth != null && request.auth.token.email_verified == true && request.auth.token.email == 'rajsharma76114@gmail.com'
+      );
+      allow create, update, delete: if request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.email == 'rajsharma76114@gmail.com';
+    }
+
+    match /gallery_images/{imageId} {
+      allow get: if true;
+      allow list: if resource.data.isActive == true || (
+        request.auth != null && request.auth.token.email_verified == true && request.auth.token.email == 'rajsharma76114@gmail.com'
+      );
+      allow create, update, delete: if request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.email == 'rajsharma76114@gmail.com';
+    }
+
+    match /customers/{uid} {
+      allow get: if request.auth != null && request.auth.token.email_verified == true && (
+        request.auth.uid == uid || request.auth.token.email == 'rajsharma76114@gmail.com'
+      );
+      allow list, delete: if request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.email == 'rajsharma76114@gmail.com';
+      allow create: if request.auth != null && request.auth.token.email_verified == true && (
+        request.auth.token.email == 'rajsharma76114@gmail.com'
+        || (
+          request.auth.uid == uid
+          && request.resource.data.uid == uid
+          && request.resource.data.totalOrders == 0
+          && request.resource.data.totalSpent == 0
+          && request.resource.data.pointsBalance == 0
+          && request.resource.data.lifetimeEarned == 0
+          && request.resource.data.lifetimeRedeemed == 0
+        )
+      );
+      allow update: if request.auth != null && request.auth.token.email_verified == true && (
+        request.auth.token.email == 'rajsharma76114@gmail.com'
+        || (
+          request.auth.uid == uid
+          && request.resource.data.uid == resource.data.uid
+          && request.resource.data.numericId == resource.data.numericId
+          && request.resource.data.pointsBalance is int
+          && request.resource.data.pointsBalance >= 0
+          && request.resource.data.pointsBalance <= resource.data.pointsBalance
+          && request.resource.data.lifetimeEarned == resource.data.lifetimeEarned
+          && request.resource.data.totalSpent == resource.data.totalSpent
+        )
+      );
+
+      match /loyalty_transactions/{txId} {
+        allow get, list: if request.auth != null && request.auth.token.email_verified == true && (
+          request.auth.uid == uid || request.auth.token.email == 'rajsharma76114@gmail.com'
+        );
+        allow create: if request.auth != null && request.auth.token.email_verified == true && (
+          request.auth.token.email == 'rajsharma76114@gmail.com'
+          || (
+            request.auth.uid == uid
+            && request.resource.data.type == 'redeem'
+            && request.resource.data.pointsDelta is int && request.resource.data.pointsDelta < 0
+          )
+        );
+      }
+    }
+
+    match /orders/{orderId} {
+      allow get, list: if request.auth != null && request.auth.token.email_verified == true && (
+        resource.data.customerUid == request.auth.uid || request.auth.token.email == 'rajsharma76114@gmail.com'
+      );
+      allow create: if request.auth != null && request.auth.token.email_verified == true
+        && request.resource.data.customerUid == request.auth.uid
+        && request.resource.data.subtotal is int && request.resource.data.subtotal >= 0
+        && request.resource.data.discountAmount is int && request.resource.data.discountAmount >= 0 && request.resource.data.discountAmount <= request.resource.data.subtotal
+        && request.resource.data.totalAmount == (request.resource.data.subtotal - request.resource.data.discountAmount)
+        && request.resource.data.orderStatus == 'Pending'
+        && request.resource.data.paymentStatus == 'Unpaid'
+        && request.resource.data.loyaltyPointsCredited == false;
+      allow update, delete: if request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.email == 'rajsharma76114@gmail.com';
+    }
+
+    match /feedback/{feedbackId} {
+      allow get, list: if resource.data.status == 'approved' || (
+        request.auth != null && request.auth.token.email_verified == true && (
+          resource.data.authorUid == request.auth.uid || request.auth.token.email == 'rajsharma76114@gmail.com'
+        )
+      );
+      allow create: if request.auth != null && request.auth.token.email_verified == true
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.overallRating is int && request.resource.data.overallRating >= 1 && request.resource.data.overallRating <= 5
+        && request.resource.data.status == 'pending'
+        && request.resource.data.adminReply == '';
+      allow update, delete: if request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.email == 'rajsharma76114@gmail.com';
+    }
+
+    match /contact_messages/{messageId} {
+      allow get: if request.auth != null && request.auth.token.email_verified == true && (
+        resource.data.authorUid == request.auth.uid || request.auth.token.email == 'rajsharma76114@gmail.com'
+      );
+      allow list, delete: if request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.email == 'rajsharma76114@gmail.com';
+      allow create: if request.auth != null && request.auth.token.email_verified == true
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.message is string && request.resource.data.message.size() <= 1000;
+    }
+
+    match /notification_logs/{logId} {
+      allow get, list, create, delete: if request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.email == 'rajsharma76114@gmail.com';
+    }
+  }
+}

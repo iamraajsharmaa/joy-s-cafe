@@ -1,0 +1,477 @@
+{
+  "entities": {
+    "CafePublicSettings": {
+      "title": "CafePublicSettings",
+      "description": "Public storefront configuration for JOY'S CAFE",
+      "type": "object",
+      "properties": {
+        "cafeName": { "type": "string", "maxLength": 80 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "heroImageUrl": { "type": "string", "maxLength": 500 },
+        "aboutImageUrl": { "type": "string", "maxLength": 500 },
+        "contactNumber": { "type": "string", "maxLength": 30 },
+        "whatsappNumber": { "type": "string", "maxLength": 30 },
+        "address": { "type": "string", "maxLength": 240 },
+        "googleMapsUrl": { "type": "string", "maxLength": 300 },
+        "openingHours": { "type": "string", "maxLength": 160 },
+        "snacksTiming": { "type": "string", "maxLength": 160 },
+        "ordersPaused": { "type": "boolean" },
+        "pauseMessage": { "type": "string", "maxLength": 300 },
+        "dineInEnabled": { "type": "boolean" },
+        "takeawayEnabled": { "type": "boolean" },
+        "deliveryEnabled": { "type": "boolean" },
+        "guestCheckoutEnabled": { "type": "boolean" },
+        "loyaltyEarnPerRupees": { "type": "integer" },
+        "loyaltyPointsPerUnit": { "type": "integer" },
+        "loyaltyRedemptionRupeesPerPoint": { "type": "integer" },
+        "loyaltyMinRedeemPoints": { "type": "integer" },
+        "loyaltyRewards": { "type": "array" },
+        "soundAlertsEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "cafeName",
+        "logoUrl",
+        "heroImageUrl",
+        "aboutImageUrl",
+        "contactNumber",
+        "whatsappNumber",
+        "address",
+        "googleMapsUrl",
+        "openingHours",
+        "snacksTiming",
+        "ordersPaused",
+        "pauseMessage",
+        "dineInEnabled",
+        "takeawayEnabled",
+        "deliveryEnabled",
+        "guestCheckoutEnabled",
+        "loyaltyEarnPerRupees",
+        "loyaltyPointsPerUnit",
+        "loyaltyRedemptionRupeesPerPoint",
+        "loyaltyMinRedeemPoints",
+        "loyaltyRewards",
+        "soundAlertsEnabled",
+        "updatedAt"
+      ]
+    },
+    "CafePrivateSettings": {
+      "title": "CafePrivateSettings",
+      "description": "Admin-only WhatsApp Business API integration configuration",
+      "type": "object",
+      "properties": {
+        "waPhoneNumberId": { "type": "string", "maxLength": 80 },
+        "waBusinessAccountId": { "type": "string", "maxLength": 80 },
+        "waOwnerNumber": { "type": "string", "maxLength": 30 },
+        "waTemplateNewOrder": { "type": "string", "maxLength": 100 },
+        "waTemplateThankYou": { "type": "string", "maxLength": 100 },
+        "waAccessToken": { "type": "string", "maxLength": 500 },
+        "waAutoNotifyOwner": { "type": "boolean" },
+        "waAutoThankCustomer": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "waPhoneNumberId",
+        "waBusinessAccountId",
+        "waOwnerNumber",
+        "waTemplateNewOrder",
+        "waTemplateThankYou",
+        "waAccessToken",
+        "waAutoNotifyOwner",
+        "waAutoThankCustomer",
+        "updatedAt"
+      ]
+    },
+    "WifiSettings": {
+      "title": "WifiSettings",
+      "description": "Guest Wi-Fi credentials and QR code version",
+      "type": "object",
+      "properties": {
+        "ssid": { "type": "string", "maxLength": 64 },
+        "password": { "type": "string", "maxLength": 64 },
+        "securityType": { "type": "string", "enum": ["WPA", "WPA2", "WPA3", "nopass"] },
+        "isEnabled": { "type": "boolean" },
+        "qrVersion": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ssid", "password", "securityType", "isEnabled", "qrVersion", "updatedAt"]
+    },
+    "InstagramCardSettings": {
+      "title": "InstagramCardSettings",
+      "description": "Shareable Instagram Thank You Card settings",
+      "type": "object",
+      "properties": {
+        "isEnabled": { "type": "boolean" },
+        "instagramUsername": { "type": "string", "maxLength": 80 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "thankYouMessage": { "type": "string", "maxLength": 320 },
+        "locationText": { "type": "string", "maxLength": 160 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "backgroundUrls": { "type": "array" },
+        "enabledTemplates": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "isEnabled",
+        "instagramUsername",
+        "tagline",
+        "thankYouMessage",
+        "locationText",
+        "logoUrl",
+        "backgroundUrls",
+        "enabledTemplates",
+        "updatedAt"
+      ]
+    },
+    "FoodCategory": {
+      "title": "FoodCategory",
+      "description": "Menu category grouping food items",
+      "type": "object",
+      "properties": {
+        "numericId": { "type": "integer" },
+        "slug": { "type": "string", "maxLength": 80 },
+        "name": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 300 },
+        "timingNotice": { "type": "string", "maxLength": 160 },
+        "footerNotice": { "type": "string", "maxLength": 160 },
+        "sortOrder": { "type": "integer" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "numericId",
+        "slug",
+        "name",
+        "description",
+        "timingNotice",
+        "footerNotice",
+        "sortOrder",
+        "isActive",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FoodItem": {
+      "title": "FoodItem",
+      "description": "Menu item with base price and optional customization options",
+      "type": "object",
+      "properties": {
+        "numericId": { "type": "integer" },
+        "categoryId": { "type": "integer" },
+        "categoryDocId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 100 },
+        "slug": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 400 },
+        "price": { "type": "integer" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "illustrationKey": { "type": "string", "maxLength": 40 },
+        "vegType": { "type": "string", "enum": ["veg", "egg", "non_veg"] },
+        "isAvailable": { "type": "boolean" },
+        "isPopular": { "type": "boolean" },
+        "isBestSeller": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "options": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "numericId",
+        "categoryId",
+        "categoryDocId",
+        "name",
+        "slug",
+        "description",
+        "price",
+        "imageUrl",
+        "illustrationKey",
+        "vegType",
+        "isAvailable",
+        "isPopular",
+        "isBestSeller",
+        "sortOrder",
+        "options",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GalleryImage": {
+      "title": "GalleryImage",
+      "description": "Cafe gallery photograph entry",
+      "type": "object",
+      "properties": {
+        "numericId": { "type": "integer" },
+        "title": { "type": "string", "maxLength": 100 },
+        "category": { "type": "string", "maxLength": 50 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "caption": { "type": "string", "maxLength": 240 },
+        "sortOrder": { "type": "integer" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "numericId",
+        "title",
+        "category",
+        "imageUrl",
+        "caption",
+        "sortOrder",
+        "isActive",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomerProfile": {
+      "title": "CustomerProfile",
+      "description": "Private customer profile and loyalty balance isolated by user UID",
+      "type": "object",
+      "properties": {
+        "numericId": { "type": "integer" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 80 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "email": { "type": "string", "maxLength": 120 },
+        "totalOrders": { "type": "integer" },
+        "totalSpent": { "type": "integer" },
+        "pointsBalance": { "type": "integer" },
+        "lifetimeEarned": { "type": "integer" },
+        "lifetimeRedeemed": { "type": "integer" },
+        "lastOrderAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "numericId",
+        "uid",
+        "name",
+        "phone",
+        "email",
+        "totalOrders",
+        "totalSpent",
+        "pointsBalance",
+        "lifetimeEarned",
+        "lifetimeRedeemed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LoyaltyTransaction": {
+      "title": "LoyaltyTransaction",
+      "description": "Audit log entry for customer loyalty point changes",
+      "type": "object",
+      "properties": {
+        "numericId": { "type": "integer" },
+        "orderId": { "type": "integer" },
+        "pointsDelta": { "type": "integer" },
+        "type": { "type": "string", "enum": ["earn", "redeem", "admin_adjust"] },
+        "description": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["numericId", "pointsDelta", "type", "description", "createdAt"]
+    },
+    "OrderRecord": {
+      "title": "OrderRecord",
+      "description": "Customer food order with pay-at-counter status and line items",
+      "type": "object",
+      "properties": {
+        "numericId": { "type": "integer" },
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "customerId": { "type": "integer" },
+        "customerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "maxLength": 80 },
+        "customerPhone": { "type": "string", "maxLength": 20 },
+        "orderType": { "type": "string", "enum": ["dine_in", "takeaway", "delivery"] },
+        "tableNumber": { "type": "string", "maxLength": 20 },
+        "deliveryAddress": { "type": "string", "maxLength": 240 },
+        "specialInstructions": { "type": "string", "maxLength": 300 },
+        "subtotal": { "type": "integer" },
+        "discountAmount": { "type": "integer" },
+        "loyaltyPointsRedeemed": { "type": "integer" },
+        "totalAmount": { "type": "integer" },
+        "paymentMethod": { "type": "string", "maxLength": 40 },
+        "paymentStatus": { "type": "string", "enum": ["Unpaid", "Paid", "Refunded"] },
+        "orderStatus": {
+          "type": "string",
+          "enum": ["Pending", "Accepted", "Preparing", "Ready", "Completed", "Cancelled"]
+        },
+        "loyaltyPointsCredited": { "type": "boolean" },
+        "clientRequestKey": { "type": "string", "maxLength": 80 },
+        "items": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "numericId",
+        "orderNumber",
+        "customerId",
+        "customerUid",
+        "customerName",
+        "customerPhone",
+        "orderType",
+        "tableNumber",
+        "deliveryAddress",
+        "specialInstructions",
+        "subtotal",
+        "discountAmount",
+        "loyaltyPointsRedeemed",
+        "totalAmount",
+        "paymentMethod",
+        "paymentStatus",
+        "orderStatus",
+        "loyaltyPointsCredited",
+        "clientRequestKey",
+        "items",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FeedbackEntry": {
+      "title": "FeedbackEntry",
+      "description": "Customer dining review moderated by admin before public display",
+      "type": "object",
+      "properties": {
+        "numericId": { "type": "integer" },
+        "authorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "customerName": { "type": "string", "maxLength": 80 },
+        "overallRating": { "type": "integer" },
+        "foodRating": { "type": "integer" },
+        "serviceRating": { "type": "integer" },
+        "staffRating": { "type": "integer" },
+        "comment": { "type": "string", "maxLength": 800 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "adminReply": { "type": "string", "maxLength": 500 },
+        "repliedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "numericId",
+        "authorUid",
+        "orderNumber",
+        "customerName",
+        "overallRating",
+        "foodRating",
+        "serviceRating",
+        "staffRating",
+        "comment",
+        "status",
+        "adminReply",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Private customer inquiry sent from Contact page",
+      "type": "object",
+      "properties": {
+        "numericId": { "type": "integer" },
+        "authorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 80 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "email": { "type": "string", "maxLength": 120 },
+        "message": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["numericId", "authorUid", "name", "phone", "email", "message", "createdAt"]
+    },
+    "NotificationLog": {
+      "title": "NotificationLog",
+      "description": "Admin-only WhatsApp dispatch audit record",
+      "type": "object",
+      "properties": {
+        "numericId": { "type": "integer" },
+        "orderId": { "type": "integer" },
+        "channel": { "type": "string", "enum": ["whatsapp_owner", "whatsapp_customer", "admin_alert"] },
+        "recipient": { "type": "string", "maxLength": 40 },
+        "messageBody": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["sent", "failed", "skipped"] },
+        "providerMessageId": { "type": "string", "maxLength": 120 },
+        "errorMessage": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "numericId",
+        "channel",
+        "recipient",
+        "messageBody",
+        "status",
+        "providerMessageId",
+        "errorMessage",
+        "createdAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized cafe admin registry keyed by Firebase Auth UID",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 120 },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/cafe_settings/public": {
+      "schema": { "$ref": "#/entities/CafePublicSettings" },
+      "description": "Publicly readable storefront configuration"
+    },
+    "/cafe_settings/private": {
+      "schema": { "$ref": "#/entities/CafePrivateSettings" },
+      "description": "Admin-only WhatsApp Business API secrets"
+    },
+    "/wifi_settings/public": {
+      "schema": { "$ref": "#/entities/WifiSettings" },
+      "description": "Cafe guest Wi-Fi settings"
+    },
+    "/instagram_card_settings/public": {
+      "schema": { "$ref": "#/entities/InstagramCardSettings" },
+      "description": "Instagram Thank You Card studio configuration"
+    },
+    "/food_categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/FoodCategory" },
+      "description": "Menu categories"
+    },
+    "/food_items/{itemId}": {
+      "schema": { "$ref": "#/entities/FoodItem" },
+      "description": "Menu food items"
+    },
+    "/gallery_images/{imageId}": {
+      "schema": { "$ref": "#/entities/GalleryImage" },
+      "description": "Cafe gallery photographs"
+    },
+    "/customers/{uid}": {
+      "schema": { "$ref": "#/entities/CustomerProfile" },
+      "description": "Customer profiles and loyalty balances"
+    },
+    "/customers/{uid}/loyalty_transactions/{txId}": {
+      "schema": { "$ref": "#/entities/LoyaltyTransaction" },
+      "description": "Customer loyalty points ledger"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderRecord" },
+      "description": "Customer food orders"
+    },
+    "/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/FeedbackEntry" },
+      "description": "Customer reviews and ratings"
+    },
+    "/contact_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Customer contact inquiries"
+    },
+    "/notification_logs/{logId}": {
+      "schema": { "$ref": "#/entities/NotificationLog" },
+      "description": "Admin notification dispatch logs"
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized admin UID registry"
+    }
+  }
+}

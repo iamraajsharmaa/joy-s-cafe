@@ -1,0 +1,8 @@
+{
+  "name": "Remix JOY\u0027S CAFE",
+  "description": "Freshly Prepared, Served With Love — Complete Food Ordering \u0026 Cafe Management Platform for JOY\u0027S CAFE.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
